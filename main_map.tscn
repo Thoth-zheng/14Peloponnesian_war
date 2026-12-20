@@ -1,0 +1,213 @@
+[gd_scene format=3 uid="uid://bdju8fohcudhf"]
+
+[ext_resource type="Texture2D" uid="uid://clqmxl3kedpor" path="res://arts/map/map.png" id="1_dyl4d"]
+[ext_resource type="PackedScene" uid="uid://cvh5krifffw4v" path="res://polis/poli.tscn" id="2_km2bi"]
+[ext_resource type="Script" uid="uid://yujacdihd57x" path="res://scripts/main_map.gd" id="3_map"]
+[ext_resource type="Script" uid="uid://t2uf447ma2qf" path="res://polis/polis_graph.gd" id="4_graph"]
+[ext_resource type="Script" uid="uid://bgvbyjsi36p0p" path="res://scripts/map_camera.gd" id="5_camera"]
+[ext_resource type="PackedScene" path="res://polis/sea_zone.tscn" id="6_sea"]
+
+[node name="MainMap" type="Node2D" unique_id=1088821373]
+script = ExtResource("3_map")
+polis_scale = 0.5
+army_scale = 0.15
+army_scale_min = 0.1
+participating_factions = Array[int]([])
+
+[node name="Background" type="Sprite2D" parent="." unique_id=1574020124]
+scale = Vector2(0.7756954, 0.7756953)
+texture = ExtResource("1_dyl4d")
+centered = false
+
+[node name="PolisGraph" type="Node2D" parent="." unique_id=499312678]
+script = ExtResource("4_graph")
+
+[node name="Armies" type="Node2D" parent="." unique_id=68304647 groups=["army_layer"]]
+
+[node name="Polis" type="Node2D" parent="." unique_id=323605751]
+
+[node name="Sparta" parent="Polis" unique_id=1934133741 instance=ExtResource("2_km2bi")]
+position = Vector2(635, 407)
+scale = Vector2(0.5, 0.5)
+id = "sparta"
+faction = 2
+neighbour_ids = Array[String](["argos", "corinth"])
+population_max = 80
+population_now = 50
+
+[node name="Athens" parent="Polis" unique_id=174393398 instance=ExtResource("2_km2bi")]
+position = Vector2(752, 364)
+scale = Vector2(0.5, 0.5)
+id = "athens"
+faction = 1
+neighbour_ids = Array[String](["chalcis", "corinth", "megara", "saronic", "south_aegean", "thebes"])
+population_max = 120
+population_now = 120
+
+[node name="Thebes" parent="Polis" unique_id=1014134438 instance=ExtResource("2_km2bi")]
+position = Vector2(681, 322)
+scale = Vector2(0.4, 0.4)
+id = "thebes"
+faction = 2
+neighbour_ids = Array[String](["athens", "chalcis", "megara"])
+population_max = 60
+population_now = 40
+
+[node name="Corinth" parent="Polis" unique_id=790747961 instance=ExtResource("2_km2bi")]
+position = Vector2(685, 372)
+scale = Vector2(0.4, 0.4)
+id = "corinth"
+faction = 2
+neighbour_ids = Array[String](["argos", "athens", "corinthian_gulf", "megara", "saronic", "sparta"])
+population_max = 50
+population_now = 30
+
+[node name="Syracuse" parent="Polis" unique_id=904856581 instance=ExtResource("2_km2bi")]
+position = Vector2(194, 423)
+scale = Vector2(0.5, 0.5)
+id = "syracuse"
+faction = 2
+neighbour_ids = Array[String](["sicilian"])
+population_max = 80
+population_now = 40
+
+[node name="Chalcis" parent="Polis" unique_id=210370214 instance=ExtResource("2_km2bi")]
+position = Vector2(728, 332.00003)
+scale = Vector2(0.35, 0.35)
+id = "chalcis"
+faction = 1
+neighbour_ids = Array[String](["athens", "north_aegean", "thebes"])
+population_max = 35
+population_now = 18
+
+[node name="Naupactus" parent="Polis" unique_id=1003392930 instance=ExtResource("2_km2bi")]
+position = Vector2(614, 316)
+scale = Vector2(0.3, 0.3)
+id = "naupactus"
+faction = 1
+neighbour_ids = Array[String](["ambracia", "corinthian_gulf", "leucas"])
+population_max = 20
+population_now = 10
+
+[node name="Amphipolis" parent="Polis" unique_id=845283117 instance=ExtResource("2_km2bi")]
+position = Vector2(720, 122.99999)
+scale = Vector2(0.35, 0.35)
+id = "amphipolis"
+faction = 1
+neighbour_ids = Array[String](["north_aegean", "potidaea"])
+population_max = 35
+population_now = 18
+
+[node name="Megara" parent="Polis" unique_id=552240585 instance=ExtResource("2_km2bi")]
+position = Vector2(704, 352)
+scale = Vector2(0.35, 0.35)
+id = "megara"
+faction = 2
+neighbour_ids = Array[String](["athens", "corinth", "saronic", "thebes"])
+population_max = 30
+population_now = 20
+
+[node name="Ambracia" parent="Polis" unique_id=64830817 instance=ExtResource("2_km2bi")]
+position = Vector2(538, 274)
+scale = Vector2(0.3, 0.3)
+id = "ambracia"
+neighbour_ids = Array[String](["naupactus", "north_ionian"])
+population_max = 25
+population_now = 13
+
+[node name="Leucas" parent="Polis" unique_id=1816682474 instance=ExtResource("2_km2bi")]
+position = Vector2(526, 307)
+scale = Vector2(0.3, 0.3)
+id = "leucas"
+neighbour_ids = Array[String](["naupactus", "north_ionian"])
+population_max = 20
+population_now = 10
+
+[node name="Potidaea" parent="Polis" unique_id=1995183851 instance=ExtResource("2_km2bi")]
+position = Vector2(707, 188)
+scale = Vector2(0.3, 0.3)
+id = "potidaea"
+faction = 2
+neighbour_ids = Array[String](["amphipolis", "north_aegean"])
+population_max = 20
+population_now = 10
+
+[node name="Taras" parent="Polis" unique_id=141047225 instance=ExtResource("2_km2bi")]
+position = Vector2(307, 168)
+scale = Vector2(0.35, 0.35)
+id = "taras"
+faction = 2
+neighbour_ids = Array[String](["south_ionian"])
+population_max = 35
+population_now = 18
+
+[node name="Argos" parent="Polis" unique_id=743503322 instance=ExtResource("2_km2bi")]
+position = Vector2(668, 408)
+scale = Vector2(0.35, 0.35)
+id = "argos"
+neighbour_ids = Array[String](["corinth", "saronic", "sparta"])
+population_max = 40
+population_now = 25
+
+[node name="SaronicGulf" parent="Polis" unique_id=813911670 instance=ExtResource("6_sea")]
+position = Vector2(760, 450)
+scale = Vector2(0.7, 0.7)
+id = "saronic"
+faction = 1
+neighbour_ids = Array[String](["argos", "athens", "corinth", "megara", "south_aegean"])
+population_now = 16
+
+[node name="SicilianSea" parent="Polis" unique_id=817111472 instance=ExtResource("6_sea")]
+position = Vector2(250, 380)
+scale = Vector2(0.7, 0.7)
+id = "sicilian"
+neighbour_ids = Array[String](["south_ionian", "syracuse"])
+
+[node name="Corcyra" parent="Polis" unique_id=1722693838 instance=ExtResource("2_km2bi")]
+position = Vector2(462, 224)
+scale = Vector2(0.35, 0.35)
+id = "corcyra"
+faction = 1
+neighbour_ids = Array[String](["north_ionian"])
+population_max = 35
+population_now = 18
+
+[node name="NorthAegean" parent="Polis" unique_id=1228663531 instance=ExtResource("6_sea")]
+position = Vector2(850, 220)
+scale = Vector2(0.7, 0.7)
+id = "north_aegean"
+faction = 1
+neighbour_ids = Array[String](["amphipolis", "chalcis", "potidaea", "south_aegean"])
+population_now = 10
+
+[node name="SouthAegean" parent="Polis" unique_id=973413240 instance=ExtResource("6_sea")]
+position = Vector2(860, 470)
+scale = Vector2(0.7, 0.7)
+id = "south_aegean"
+faction = 1
+neighbour_ids = Array[String](["athens", "north_aegean", "saronic", "south_ionian"])
+population_now = 16
+
+[node name="NorthIonian" parent="Polis" unique_id=77036152 instance=ExtResource("6_sea")]
+position = Vector2(450, 300)
+scale = Vector2(0.7, 0.7)
+id = "north_ionian"
+neighbour_ids = Array[String](["ambracia", "corcyra", "corinthian_gulf", "leucas", "south_ionian"])
+
+[node name="SouthIonian" parent="Polis" unique_id=1664420920 instance=ExtResource("6_sea")]
+position = Vector2(550, 560)
+scale = Vector2(0.7, 0.7)
+id = "south_ionian"
+neighbour_ids = Array[String](["north_ionian", "sicilian", "south_aegean", "taras"])
+
+[node name="SeaZone" parent="Polis" unique_id=1937646067 instance=ExtResource("6_sea")]
+position = Vector2(621, 351)
+scale = Vector2(0.7, 0.7)
+id = "corinthian_gulf"
+faction = 2
+neighbour_ids = Array[String](["corinth", "naupactus", "north_ionian"])
+population_now = 10
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=615197814]
+position = Vector2(581.7715, 320.75)
+script = ExtResource("5_camera")
