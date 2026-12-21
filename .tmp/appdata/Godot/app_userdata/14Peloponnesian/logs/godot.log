@@ -2,3 +2,8 @@ Godot Engine v4.6.1.stable.official.14d19694e - https://godotengine.org
 
 ERROR: Failed to read the root certificate store.
    at: get_system_ca_certificates (platform/windows/os_windows.cpp:2570)
+participants: [1, 2]
+Polis/Athens faction=1 participating=true map=true
+Polis/Sparta faction=2 participating=true map=true
+Polis/Argos faction=0 participating=false map=true
+Polis/NorthAegean faction=1 participating=true map=true
