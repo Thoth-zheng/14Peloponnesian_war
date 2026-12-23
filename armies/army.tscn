@@ -4,12 +4,11 @@
 [ext_resource type="Script" uid="uid://bmyfhbs2hwvmx" path="res://armies/armies.gd" id="2_army"]
 [ext_resource type="Texture2D" uid="uid://b7trss2kium3j" path="res://arts/poli/fill.png" id="3_fill"]
 [ext_resource type="Texture2D" uid="uid://b0qygseiskkag" path="res://arts/poli/back.png" id="4_ring"]
+[ext_resource type="FontFile" path="res://fonts/Gelasio.ttf" id="font"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_army"]
 radius = 60.0
 
-[sub_resource type="SystemFont" id="SystemFont_army"]
-font_names = PackedStringArray("Georgia", "Times New Roman")
 subpixel_positioning = 0
 
 [node name="Army" type="Area2D" unique_id=669656314]
@@ -45,7 +44,7 @@ grow_vertical = 2
 theme_override_colors/font_color = Color(0.98, 0.95, 0.86, 1)
 theme_override_colors/font_outline_color = Color(0.13, 0.1, 0.07, 1)
 theme_override_constants/outline_size = 10
-theme_override_fonts/font = SubResource("SystemFont_army")
+theme_override_fonts/font = ExtResource("font")
 theme_override_font_sizes/font_size = 48
 text = "0"
 horizontal_alignment = 1

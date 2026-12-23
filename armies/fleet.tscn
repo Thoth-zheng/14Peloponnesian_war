@@ -1,36 +1,33 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://bm5uoggldilw2"]
 
 [ext_resource type="Texture2D" uid="uid://f0iiy5dx5qyq" path="res://arts/army/nevy.png" id="1_ship"]
-[ext_resource type="Script" path="res://armies/fleet.gd" id="2_fleet"]
+[ext_resource type="Script" uid="uid://wqitwfsgketd" path="res://armies/fleet.gd" id="2_fleet"]
 [ext_resource type="Texture2D" uid="uid://b7trss2kium3j" path="res://arts/poli/fill.png" id="3_fill"]
 [ext_resource type="Texture2D" uid="uid://b0qygseiskkag" path="res://arts/poli/back.png" id="4_ring"]
+[ext_resource type="FontFile" uid="uid://bn63c6waxq5am" path="res://fonts/Gelasio.ttf" id="font"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_fleet"]
 radius = 60.0
 
-[sub_resource type="SystemFont" id="SystemFont_fleet"]
-font_names = PackedStringArray("Georgia", "Times New Roman")
-subpixel_positioning = 0
-
-[node name="Fleet" type="Area2D"]
+[node name="Fleet" type="Area2D" unique_id=890320053]
 z_index = 10
 script = ExtResource("2_fleet")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=249003186]
 shape = SubResource("CircleShape2D_fleet")
 
-[node name="BaseFill" type="Sprite2D" parent="."]
+[node name="BaseFill" type="Sprite2D" parent="." unique_id=1015540658]
 scale = Vector2(3, 3)
 texture = ExtResource("3_fill")
 
-[node name="BaseRing" type="Sprite2D" parent="."]
+[node name="BaseRing" type="Sprite2D" parent="." unique_id=592399326]
 scale = Vector2(3, 3)
 texture = ExtResource("4_ring")
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1465115953]
 texture = ExtResource("1_ship")
 
-[node name="Label" type="Label" parent="."]
+[node name="Label" type="Label" parent="." unique_id=1148955898]
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
@@ -45,7 +42,7 @@ grow_vertical = 2
 theme_override_colors/font_color = Color(0.98, 0.95, 0.86, 1)
 theme_override_colors/font_outline_color = Color(0.13, 0.1, 0.07, 1)
 theme_override_constants/outline_size = 10
-theme_override_fonts/font = SubResource("SystemFont_fleet")
+theme_override_fonts/font = ExtResource("font")
 theme_override_font_sizes/font_size = 48
 text = "0"
 horizontal_alignment = 1

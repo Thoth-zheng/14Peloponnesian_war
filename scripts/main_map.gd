@@ -48,7 +48,7 @@ func is_participating_faction(faction_id: int) -> bool:
 func _collect_links(nodes: Array[Polis]) -> Dictionary:
 	var links := {}
 	for p in nodes:
-		if not p.neighbour_ids.is_empty():
+		if p.id != "" and not p.neighbour_ids.is_empty():
 			links[p.id] = p.neighbour_ids
 	return links
 
@@ -110,6 +110,8 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _start_drag(polis: Polis) -> void:
 	if not is_participating_faction(polis.get_faction()):
+		return
+	if GameSettings.is_ai_faction(polis.get_faction()):
 		return
 	_clear_selection()
 	_selected = polis

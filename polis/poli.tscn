@@ -3,9 +3,8 @@
 [ext_resource type="Script" uid="uid://brekoxnp5enbi" path="res://polis/polis.gd" id="1_dcy7x"]
 [ext_resource type="Texture2D" uid="uid://b0qygseiskkag" path="res://arts/poli/back.png" id="2_yygks"]
 [ext_resource type="Texture2D" uid="uid://b7trss2kium3j" path="res://arts/poli/fill.png" id="3_fill"]
+[ext_resource type="FontFile" path="res://fonts/Gelasio.ttf" id="font"]
 
-[sub_resource type="SystemFont" id="SystemFont_pop"]
-font_names = PackedStringArray("Georgia", "Times New Roman")
 
 [node name="Poli" type="Node2D" unique_id=1934133741]
 script = ExtResource("1_dcy7x")
@@ -46,7 +45,7 @@ grow_vertical = 2
 theme_override_colors/font_color = Color(0.98, 0.95, 0.86, 1)
 theme_override_colors/font_outline_color = Color(0.13, 0.1, 0.07, 1)
 theme_override_constants/outline_size = 3
-theme_override_fonts/font = SubResource("SystemFont_pop")
+theme_override_fonts/font = ExtResource("font")
 theme_override_font_sizes/font_size = 14
 text = "100/100"
 horizontal_alignment = 1
@@ -67,7 +66,7 @@ grow_vertical = 2
 theme_override_colors/font_color = Color(0.98, 0.95, 0.86, 1)
 theme_override_colors/font_outline_color = Color(0.13, 0.1, 0.07, 1)
 theme_override_constants/outline_size = 3
-theme_override_fonts/font = SubResource("SystemFont_pop")
+theme_override_fonts/font = ExtResource("font")
 theme_override_font_sizes/font_size = 11
 text = "S"
 horizontal_alignment = 1

@@ -14,6 +14,7 @@ const FILL_COLORS := {
 const POPULATION_REFILL_TIME := 60.0
 const SELECT_RADIUS := 33.0
 const SELECT_COLOR := Color(1.0, 0.82, 0.25)
+const LABEL_RASTER_SCALE := 4
 
 @export var id: String = "":
 	set(value):
@@ -62,6 +63,22 @@ func _ready() -> void:
 	if Engine.is_editor_hint():
 		return
 	_population_progress = 0.0
+	_crisp_labels.call_deferred()
+
+func _crisp_labels() -> void:
+	if not is_inside_tree():
+		return
+	for label in [name_label, population_label]:
+		var font_size: int = label.get_theme_font_size("font_size")
+		var outline_size: int = label.get_theme_constant("outline_size")
+		label.add_theme_font_size_override("font_size", font_size * LABEL_RASTER_SCALE)
+		label.add_theme_constant_override("outline_size", outline_size * LABEL_RASTER_SCALE)
+		label.pivot_offset = label.size * 0.5
+		label.scale = Vector2.ONE / float(LABEL_RASTER_SCALE)
+	population_label.resized.connect(_center_population_label)
+
+func _center_population_label() -> void:
+	population_label.pivot_offset = population_label.size * 0.5
 
 func _find_main_map() -> Node:
 	var node: Node = get_parent()
@@ -90,6 +107,10 @@ func _update_population_label() -> void:
 	if not is_node_ready():
 		return
 	population_label.text = "%d/%d" % [population_now, population_max]
+	if not Engine.is_editor_hint():
+		# The label is scaled for crisper text; keep its pivot at the new center
+		# when the text width changes (for example, 50/80 -> 0/80).
+		population_label.pivot_offset = population_label.size * 0.5
 
 func _draw() -> void:
 	if _is_selected:
@@ -111,7 +132,6 @@ func _process(delta: float) -> void:
 		if gain > 0:
 			_population_progress -= gain
 			population_now = mini(population_now + gain, population_max)
-	_update_population_label()
 
 func is_neighbour(target: Polis) -> bool:
 	return neighbours.has(target)

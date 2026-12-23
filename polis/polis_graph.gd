@@ -2,8 +2,8 @@
 class_name PolisGraph
 extends Node2D
 
-const LINE_COLOR := Color(0.18, 0.18, 0.18, 0.45)
-const LINE_WIDTH := 1.5
+const LINE_COLOR := Color(0.14, 0.14, 0.14, 0.75)
+const LINE_WIDTH := 1.8
 
 var polises: Array[Polis] = []
 var by_id: Dictionary = {}
@@ -15,10 +15,10 @@ func build(nodes: Array[Polis], links: Dictionary) -> void:
 	for p in nodes:
 		p.neighbours.clear()
 		if p.id == "":
-			push_error("Polis has empty id")
+			_report_error("Polis has empty id")
 			continue
 		if by_id.has(p.id):
-			push_error("Duplicate Polis id: %s" % p.id)
+			_report_error("Duplicate Polis id: %s" % p.id)
 			continue
 		by_id[p.id] = p
 		polises.append(p)
@@ -26,16 +26,22 @@ func build(nodes: Array[Polis], links: Dictionary) -> void:
 	for from_id in links:
 		var a: Polis = by_id.get(from_id)
 		if a == null:
-			push_error("Unknown Polis id: %s" % from_id)
+			_report_error("Unknown Polis id: %s" % from_id)
 			continue
 		for to_id in links[from_id]:
 			var b: Polis = by_id.get(to_id)
 			if b == null:
-				push_error("Unknown Polis id: %s" % to_id)
+				_report_error("Unknown Polis id: %s" % to_id)
 				continue
 			add_edge(a, b)
 
 	queue_redraw()
+
+func _report_error(message: String) -> void:
+	# While editing, a node may legitimately have an empty or not-yet-finished
+	# id. Avoid repeating the same error every editor frame.
+	if not Engine.is_editor_hint():
+		push_error(message)
 
 func add_edge(a: Polis, b: Polis) -> void:
 	if a == b:
